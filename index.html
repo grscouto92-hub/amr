@@ -1010,7 +1010,7 @@
         window.LOGO_RA_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(window.LOGO_RA_SVG);
         // ATENÇÃO: a cada publicação, troque este número (ex.: 'v2.3').
         // O aviso "Nova versão disponível" usa este valor (e também detecta mudanças no arquivo).
-        window.VERSAO_SISTEMA = 'v2.4';
+        window.VERSAO_SISTEMA = 'v2.4.1';
     </script>
 </head>
 <body class="h-screen flex overflow-hidden">
@@ -1272,7 +1272,7 @@
                     <i data-lucide="log-out" class="w-4 h-4"></i> Sair do sistema
                 </button>
                 <!-- v2.1: versão discreta no rodapé -->
-                <p id="versao-sistema" class="versao-sistema mt-2">Treinamentos v2.4</p>
+                <p id="versao-sistema" class="versao-sistema mt-2">Treinamentos v2.4.1</p>
             </div>
         </aside>
 
@@ -4431,6 +4431,17 @@
                 btn.disabled = false;
                 lucide.createIcons();
             }
+        });
+
+        // Abre o cadastro de novo usuário (o botão não tinha ação ligada)
+        document.getElementById('btn-novo-instrutor').addEventListener('click', () => {
+            document.getElementById('inst-nome').value = '';
+            document.getElementById('inst-email').value = '';
+            document.getElementById('inst-senha').value = '';
+            document.getElementById('inst-senha').type = 'password';
+            document.getElementById('inst-role').value = 'instrutor';
+            openModal('modal-novo-instrutor');
+            setTimeout(() => document.getElementById('inst-nome').focus(), 50);
         });
 
         document.getElementById('btn-gerar-senha').addEventListener('click', () => {
